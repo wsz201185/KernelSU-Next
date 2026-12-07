@@ -147,9 +147,7 @@ jobs:
           cp -f ../riscv64-linux-android/release/ksud ../manager/app/src/main/jniLibs/riscv64/libksud.so
 
       - name: Build with Gradle
-        run: |
-              echo "${{ secrets.KSU_KEYSTORE_B64 }}" | base64 -d > ks.jks
-                ./gradlew clean assembleRelease -PKSU_PACKAGE_NAME=com.wsz.ksu -PKSU_NAME=MyKSU -Pandroid.injected.signing.store.file=$PWD/ks.jks -Pandroid.injected.signing.store.password=${{ secrets.KSU_KEYSTORE_PASS }} -Pandroid.injected.signing.key.alias=${{ secrets.KSU_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.KSU_KEYSTORE_PASS }}
+        run: chmod +x gradlew && echo "${{ secrets.KSU_KEYSTORE_B64 }}" | base64 -d > ks.jks && export KSU_GIT_VERSION=30000 && ./gradlew clean assembleRelease -Pandroid.injected.signing.store.file=$PWD/ks.jks -Pandroid.injected.signing.store.password=${{ secrets.KSU_KEYSTORE_PASS }} -Pandroid.injected.signing.key.alias=${{ secrets.KSU_KEY_ALIAS }} -Pandroid.injected.signing.key.password=${{ secrets.KSU_KEYSTORE_PASS }}
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
